@@ -24,8 +24,8 @@ def C(t,v):
   p=s[:d]
   if l>1.08*m(sorted(p)[-K:]or[e]):
    c=[i for i in range(d,n)if s[i]>e+.2*(l-e)][0]
-   q=s[c:];z=len(q)//2
-   E=m(q[z:])/m(q[:z])
+   q=s[c:]
+   E=m(q[len(q)//2:])/m(q[:len(q)//2])
    lab='step_stable' if E<=1.12 or sum(e+.2*(l-e)<s[i]<e+.8*(l-e) for i in range(d,n))<=4 else'sustained_rise'
    if G(d):return lab,(a[d-1]+a[d])/2
    return U,None
