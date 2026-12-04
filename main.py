@@ -23,7 +23,7 @@ def C(t,v):
  if l>=1.15*e and d is not None:
   p=s[:d]
   if l>1.08*m(sorted(p)[-K:]or[e]):
-   c=[i for i in range(d,n)if s[i]>e+.2*(l-e)][0]
+   c=next(i for i in range(d,n)if s[i]>e+.2*(l-e))
    q=s[c:];h=len(q)//2
    E=m(q[h:])/m(q[:h])
    lab='step_stable' if E<=1.12 or sum(e+.2*(l-e)<s[i]<e+.8*(l-e) for i in range(d,n))<=4 else'sustained_rise'
@@ -37,4 +37,4 @@ V=os.getenv;I=V('MAKEFUN_INPUT_DIR','/input');O=V('MAKEFUN_OUTPUT_DIR','/output'
 os.makedirs(O,exist_ok=True)
 for f in g.glob(I+'/*.in'):
  d=json.load(open(f));l,on=C(*d.values())
- json.dump({'label':l,'onset_time':on},open(O+f[len(I):-3]+'.out','w'))
+ json.dump({'onset_time':on,'label':l},open(O+f[len(I):-3]+'.out','w'))
